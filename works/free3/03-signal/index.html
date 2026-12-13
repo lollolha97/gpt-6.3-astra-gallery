@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#161b1c">
+<title>밤 열차의 B면 · Nightline</title>
+<style>
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;background:#101415;color:#e7e7d9;color-scheme:dark;font-family:"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+body{display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 27% 9%,#282d2a,#101317 79%)}
+main{position:relative;box-shadow:0 20px 70px #0009,0 0 0 1px #85877840;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none;border-radius:7px}
+canvas{display:block;width:100%;height:100%}
+.control{display:block;position:absolute;outline:0;appearance:none;-webkit-appearance:none;background:none;border:0;padding:0;margin:0;cursor:pointer;border-radius:5px;-webkit-tap-highlight-color:transparent;color:transparent;touch-action:none}
+.control:hover{background:#fffbdf10}.control:focus-visible{outline:3px solid #ffe47f;outline-offset:3px}
+#glass,#below,#volume,#seek{cursor:ew-resize}
+#glass:hover,#below:hover,#volume:hover,#seek:hover{background:none}
+#volume{border-radius:50%}
+output{position:fixed;bottom:2.5%;max-width:95vw;left:50%;transform:translateX(-50%);padding:10px 22px;background:#151b1cf5;border:1px solid #b8c7b452;border-radius:7px;box-shadow:0 4px 24px #07090be6;line-height:1.5;font-size:15px;text-align:center;pointer-events:none;transition:opacity .38s;white-space:nowrap}
+output:empty{opacity:0}
+#loader{position:fixed;inset:0;display:grid;place-content:center;background:#121717;font-size:19px;letter-spacing:.12em}
+#loader[hidden],.control[hidden]{display:none}
+@media(max-width:800px){output{font-size:13px;white-space:normal;width:90%;bottom:3%}}
+@media(prefers-reduced-motion:reduce){output{transition:none}}
+</style>
+</head>
+<body>
+<main aria-label="밤 열차의 B면. 음원 합과 차를 스펙트럼으로 복원하는 플레이어">
+ <canvas aria-label="주황빛 막차와 푸른 바닷속을 헤엄치는 물고기"></canvas>
+ <button class="control" id="open" title="이 컴퓨터에서 16비트 WAV 열기" aria-label="WAV 열기"></button>
+ <a class="control" id="download" download="nightline.wav" title="원본 스테레오 WAV 저장" aria-label="원본 WAV 저장" href="nightline.wav"></a>
+ <a class="control" id="home" title="작품 목록" aria-label="작품 목록" href="../index.html"></a>
+ <div class="control" id="glass" tabindex="0" role="slider" aria-label="화면을 가로로 끌어 두 풍경을 나누기" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" title="가로로 끌어 풍경 나누기"></div>
+ <button class="control" id="below" aria-label="심해 듣기" title="심해 듣기" hidden></button>
+ <div class="control" id="seek" role="slider" tabindex="0" aria-label="재생 위치" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0" title="파형을 끌어 재생 위치 이동"></div>
+ <button class="control" id="play" title="재생 · Space" aria-label="재생"></button>
+ <button class="control" id="back" title="처음으로 · 0" aria-label="처음으로"></button>
+ <button class="control" id="city" title="왼쪽과 오른쪽을 더한 소리 · 1" aria-label="막차, 좌우 합신호"></button>
+ <button class="control" id="both" title="원본 스테레오 · 2" aria-label="나란히, 스테레오 원본"></button>
+ <button class="control" id="sea" title="왼쪽에서 오른쪽을 뺀 소리 · 3" aria-label="심해, 좌우 차신호"></button>
+ <div class="control" id="volume" role="slider" tabindex="0" aria-label="음량" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" title="가로나 세로로 끌어 음량 조절"></div>
+</main>
+<output role="status" aria-live="polite"></output>
+<div id="loader">WAV에서 두 풍경을 읽고 있습니다</div>
+<input type="file" id="file" accept=".wav,audio/wav" hidden>
+<script src="mdct.js"></script>
+<script src="panel.js"></script>
+<script src="reel.js"></script>
+<script src="listen.js"></script>
+</body></html>

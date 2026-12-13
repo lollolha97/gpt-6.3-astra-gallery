@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#62c9da">
+<title>받침 운동회 · The Final Dash</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;color:#172034;--ink:#172034;--cream:#fff5d3}
+html,body{margin:0;overflow:hidden;width:100%;height:100%;background:#70cfdb;user-select:none}
+#race{display:block;width:100%;height:100%;touch-action:manipulation}
+header{position:fixed;top:max(28px,env(safe-area-inset-top));left:3%;right:3%;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+#logo{width:min(30vw,435px);height:auto;transform:rotate(-2deg);pointer-events:auto}
+button,input,a{font:inherit;color:inherit;text-decoration:none;letter-spacing:inherit;cursor:pointer;background:var(--cream);border:0}
+nav{display:flex;gap:10px;pointer-events:auto}
+button,a{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+nav a,nav button{box-shadow:0 4px 0 var(--ink);border:3px solid var(--ink);width:50px;height:50px;border-radius:50%;font-weight:800}
+nav button:hover,nav a:hover,nav button[aria-pressed=true]{background:#ffd238}
+button:active,a:active{transform:translateY(3px);box-shadow:none!important}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1263d7;outline-offset:3px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+footer{position:fixed;bottom:max(env(safe-area-inset-bottom),3.2vh);left:0;right:0;display:flex;align-items:center;flex-direction:column;gap:11px;pointer-events:none}
+.actions,form,.shot{display:flex;align-items:center;justify-content:center}
+.actions{gap:15px}
+form,.shot{background:var(--cream);border:3px solid var(--ink);padding:8px;box-shadow:0 6px 0 var(--ink);border-radius:16px;gap:12px;font-size:18px;pointer-events:auto;font-weight:900}
+label{font-size:14px;color:#824330;letter-spacing:.04em;margin-left:10px;line-height:1.18}
+input{height:46px;width:178px;border:2px solid var(--ink);border-radius:7px;background:#fffdf1;font-size:25px;font-weight:900;letter-spacing:.16em;text-align:center;cursor:text;padding:0 0 0 .16em}
+form button{background:transparent;font-size:18px;font-weight:900;letter-spacing:.02em;height:42px}
+#send{background:#fc5031;border:2.5px solid var(--ink);box-shadow:0 3px 0 var(--ink);color:white;border-radius:8px;min-width:88px;text-shadow:0 1px 0 #86190a}
+#random{width:40px;padding:3px;transform:rotate(9deg)}
+#random:hover{transform:rotate(-12deg)}
+#random svg{width:31px;height:31px}
+.shot{min-height:68px;background:#ffdb31;padding:8px 21px}
+.shot:hover,#send:hover{filter:brightness(1.05)}
+.note{background:#172034;color:#fff8dc;border-radius:30px;padding:6px 16px;font-size:14px;letter-spacing:.02em;font-weight:700;max-width:96vw;text-align:center}
+#pause[aria-pressed=false] .play,#pause[aria-pressed=true] .stop,#sound[aria-pressed=true] .off,#sound[aria-pressed=false] .on{display:none}
+.record header,.record footer,.clean header,.clean footer{display:none}
+dialog{border:4px solid var(--ink);background:var(--cream);border-radius:18px;width:min(920px,95vw);max-height:94dvh;text-align:center;padding:15px;box-shadow:0 8px 0 var(--ink);color:var(--ink)}
+dialog::backdrop{background:#0f203bb0;backdrop-filter:blur(5px)}
+dialog img{display:block;width:100%;height:auto;max-height:66dvh;object-fit:contain;border-radius:7px}
+dialog div{display:flex;gap:14px;align-items:center;justify-content:center;margin:14px 0 5px}
+dialog a,dialog button{font-weight:900;font-size:17px;border:2px solid var(--ink);border-radius:12px;padding:12px 22px;box-shadow:0 3px var(--ink)}
+dialog a{background:#ffcf32}
+@media(max-width:740px){header{left:3%;right:4%;top:max(22px,env(safe-area-inset-top))}#logo{width:47vw}nav{gap:6px}nav button,nav a{width:39px;height:39px;border-width:2px;box-shadow:0 3px var(--ink)}nav svg{width:18px;height:18px}.actions{gap:7px}form,.shot{border-width:2px;font-size:14px;min-height:54px;padding:6px;gap:5px;border-radius:12px;box-shadow:0 4px var(--ink)}input{width:34vw;max-width:170px;font-size:20px;height:38px}#random{width:32px}#random svg{width:25px}#send{font-size:15px;min-width:53px;height:36px}.shot{padding:8px 12px}.shot span,label{display:none}.note{font-size:12px}footer{bottom:max(env(safe-area-inset-bottom),4.8vh)}}
+@media(max-height:620px) and (orientation:landscape){header{top:10px}#logo{width:23vw}nav button,nav a{width:35px;height:35px;border-width:2px}nav svg{width:17px;height:17px}.note{display:none}footer{bottom:8px}.actions{transform-origin:bottom;transform:scale(.74)}}
+</style>
+</head>
+<body>
+<canvas id="race" aria-label="입력한 한글이 받침 모양마다 다른 자세로 달립니다. 글자를 눌러 뛰어오르게 해 보세요."></canvas>
+<header>
+ <canvas id="logo" width="1030" height="374" aria-label="받침 운동회"></canvas>
+ <nav aria-label="재생">
+  <a href="../index.html" title="작품 목록" aria-label="작품 목록"><svg viewBox="0 0 24 24"><path d="M3 5h4v14H3zm7 0h4v14h-4zm7 0h4v14h-4z"/></svg></a>
+  <button id="pause" aria-pressed="false" aria-label="일시 정지" title="일시 정지 · Space"><svg viewBox="0 0 24 24"><path class="play" d="m7 5 12 7-12 7Z"/><path class="stop" stroke-width="4" d="M8 6v12m8-12v12"/></svg></button>
+  <button id="sound" aria-pressed="false" aria-label="소리 켜기" title="소리 · M"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="off" d="m16 10 4 4m0-4-4 4"/><path class="on" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+ </nav>
+</header>
+<footer>
+ <div id="note" class="note" role="status" aria-live="polite">이름을 입력하거나 달리는 글자를 하나씩 눌러 보세요</div>
+ <div class="actions">
+ <form id="entry">
+  <label for="word">출전<br>선수</label>
+  <input id="word" value="운동회" placeholder="한글 1~4자" aria-label="출전할 한글 한 글자에서 네 글자" autocomplete="off" spellcheck="false" enterkeyhint="done">
+  <button id="random" type="button" title="다른 단어 뽑기" aria-label="다른 단어 뽑기"><svg viewBox="0 0 28 28"><rect x="3" y="3" width="22" height="22" rx="5"/><path d="M9 9v.1m5 5v.1m5 5v.1M9 19v.1M19 9v.1" stroke-width="3.7"/></svg></button>
+  <button id="send" type="submit">출전!</button>
+ </form>
+ <button class="shot" id="snap" title="기념사진" aria-label="기념사진 만들기"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/></svg><span>기념사진</span></button>
+ </div>
+</footer>
+<dialog id="photo"><img alt="받침 운동회 기념사진"><div><button id="again">다시 뛰기</button><a id="save" download>사진 저장 ↓</a></div></dialog>
+<audio src="relay.mp3" loop preload="none"></audio>
+<script src="type.js"></script>
+<script src="players.js"></script>
+<script src="track.js"></script>
+<script src="entry.js"></script>
+</body></html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>후루룩! | 한밤의 야식</title>
+<style>
+*{margin:0}body{background:#100817;display:grid;place-items:center;height:100dvh;overflow:hidden}
+button{position:relative;padding:0;cursor:pointer;border:0;background:none}
+canvas{display:block;width:min(100vw,177.77778dvh);height:auto}
+button:after{content:'';position:absolute;left:48%;top:44%;border:5vmin solid transparent;border-left:8vmin solid white;filter:drop-shadow(0 2px 10px #400)}
+button.play:after{display:none}
+</style>
+<button aria-label="소리와 함께 처음부터 재생"></button>
+<script src="ramen.js"></script><script src="sound.js"></script>
+<script>
+const play=document.querySelector('button')
+play.append(film)
+scene(.38)
+let ctx,buffer,track,raf
+play.onclick=async()=>{
+if(!ctx)ctx=new AudioContext({sampleRate:48000})
+await ctx.resume()
+if(track)track.stop()
+cancelAnimationFrame(raf)
+if(!buffer){
+let pcm=soundtrack()
+buffer=ctx.createBuffer(2,pcm.length/2,48000)
+for(let j=0;j<2;j++){let arr=buffer.getChannelData(j);for(let i=0;i<arr.length;i++)arr[i]=pcm[2*i+j]/32768}
+}
+track=ctx.createBufferSource();track.buffer=buffer;track.connect(ctx.destination)
+play.className='play'
+let epoch=ctx.currentTime+.04
+track.start(epoch)
+function tick(){
+let time=Math.max(0,ctx.currentTime-epoch)
+scene(Math.min(time,13.983))
+if(time<14)raf=requestAnimationFrame(tick)
+else play.className=''
+}
+tick()
+}
+</script></html>

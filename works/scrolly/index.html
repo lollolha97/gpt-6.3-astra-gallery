@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#061932">
+  <meta name="description" content="남극의 라르센 C 빙붕에서 사우스조지아섬까지. 위성사진과 관측 자료로 따라가는 빙산 A68A의 3년 9개월.">
+  <title>빙산의 마지막 항해 — 극지록</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data/observations.js"></script>
+  <script defer src="graphics.js"></script>
+  <script defer src="story.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17M4.5 13 12 20.5l7.5-7.5"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h17M13 4.5l7.5 7.5-7.5 7.5"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m4.5 4.5 15 15m-15 0 15-15"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-2-7-2-10-1v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></symbol>
+    <symbol id="return" viewBox="0 0 24 24"><path d="M4 4v6h6M4.2 10a8.5 8.5 0 1 1 1.5 7.4"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5"/></symbol>
+  </svg>
+  <a class="skip" href="#contents">목차 열기</a>
+  <header class="topbar">
+    <a class="wordmark" href="#start" data-go="0" aria-label="극지록 첫 화면">
+      <img src="assets/mark.svg" alt="" width="50" height="39">
+      <span>극지록</span>
+    </a>
+    <div class="tools">
+      <button class="sound" id="sound" type="button" aria-pressed="false" aria-label="배경음 켜기">
+        <span class="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span id="sound-label">소리 켜기</span>
+      </button>
+      <span class="divider" aria-hidden="true"></span>
+      <button id="contents" class="contents" type="button" aria-haspopup="dialog">목차<span class="menu-bars" aria-hidden="true"></span></button>
+    </div>
+  </header>
+
+  <main id="frame" aria-label="빙산의 마지막 항해">
+    <section class="scene cover" id="start" aria-labelledby="heroTitle">
+      <picture class="painting">
+        <source media="(max-aspect-ratio: 1/1)" srcset="assets/opener-portrait.webp">
+        <source media="(max-aspect-ratio: 3/2)" srcset="assets/opener-tablet.webp">
+        <img src="assets/opener.webp" alt="해 질 무렵 남극해에 떠 있는 파란 절벽 모양의 빙산을 그린 삽화" fetchpriority="high">
+      </picture>
+      <div class="veil"></div>
+      <div class="flecks" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <div class="kicker"><span class="rule"></span><span>A68A</span><span class="tick"></span>2017 — 2021</div>
+        <h1 id="heroTitle">빙산의<br>마지막 항해</h1>
+        <p>남극에서 떨어져 나온 거대한 빙산 하나.<br>위성이 지켜본 3년 9개월의 표류.</p>
+      </div>
+      <div class="intro-base">
+        <button class="begin" type="button" data-go="1"><span class="round"><svg class="icon"><use href="#down"/></svg></span><span>스크롤하여 시작</span></button>
+        <div class="location">
+          <span class="location-copy"><strong>라르센 C 빙붕</strong><span class="mono">67°49′ S &nbsp; 60°53′ W</span></span>
+          <span class="globe"><img src="assets/polar.svg" width="74" height="74" alt="남극 반도 위치"><i></i></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="scene plate" id="calving" aria-hidden="true">
+      <div class="paper"></div>
+      <canvas id="iceArt" role="img" aria-label="빙붕에 생긴 틈이 길어지고 큰 얼음 조각이 바다로 떨어져 나가는 과정을 그린 모식도"></canvas>
+      <div class="drawing-note plate-note">분리 과정 재구성 <b>·</b> 간격과 방향은 설명용</div>
+    </div>
+    <div class="scene chart-map" id="drift" aria-hidden="true">
+      <img alt="" id="relief" src="assets/relief.webp">
+      <canvas id="atlas" role="img" aria-label="라르센 C 빙붕에서 웨델해와 스코샤해를 거쳐 사우스조지아섬으로 이어지는 실제 기록에 바탕을 둔 이동 경로"></canvas>
+      <div class="map-fade"></div>
+      <div class="map-stamp">
+        <time class="mono" id="map-date">2017.07.12</time>
+        <span id="coords" class="mono"></span>
+      </div>
+      <div class="map-key"><i></i>A68A 이동 경로 <small>보간 위치 포함</small></div>
+    </div>
+    <div class="scene" id="orbital" aria-hidden="true">
+      <div class="sat-view">
+        <div class="sat-window">
+          <div class="plate-photo" data-index="0">
+            <img src="assets/near.webp" alt="2020년 12월 14일 사우스조지아섬의 남서쪽으로 접근하는 A68A">
+            <svg viewBox="0 0 576 384" class="traces" aria-hidden="true">
+              <path class="berg-outline" d="M210 157 226 155 235 163 248 171 264 188 285 254 289 292 287 323 280 329 268 312 263 275 245 268 224 254 217 239 210 202 212 190 205 174Z"/>
+              <path class="leader" d="M224 241 183 267H145M324 110 362 78H424"/>
+              <text x="140" y="271" text-anchor="end">A68A</text>
+              <text x="429" y="82" class="land-name">사우스조지아섬</text>
+            </svg>
+          </div>
+          <div class="plate-photo" data-index="1">
+            <img src="assets/january.webp" alt="2021년 1월 11일 위성에 포착된 A68A와 섬 양쪽의 A68D, A68E">
+            <svg viewBox="0 0 420 350" class="traces" aria-hidden="true">
+              <path class="berg-outline" d="M202 268 239 256 246 263 263 307 252 318 213 306Z"/>
+              <path class="leader" d="M207 288 168 277H148M193 157 175 143H155M325 70 326 43H349"/>
+              <text x="143" y="281" text-anchor="end">A68A</text>
+              <text x="150" y="147" text-anchor="end">A68D</text><text x="354" y="47">A68E</text>
+            </svg>
+          </div>
+          <div class="plate-photo" data-index="2">
+            <img src="assets/february.webp" alt="2021년 2월 12일 섬 주변 바다에 흩어진 빙산 조각들">
+            <svg viewBox="0 0 420 280" class="traces" aria-hidden="true">
+              <path class="berg-outline" d="M329 199 340 197 372 201 377 206 363 211 334 217Z"/>
+              <path class="leader" d="M354 213 374 235H393M355 165 335 146H314M279 117 293 99H312M268 219 241 210H223M271 236 245 252H226M45 74 67 56H81"/>
+              <text x="393" y="249" text-anchor="end">A68A</text><text x="309" y="150" text-anchor="end">A68J</text>
+              <text x="317" y="103">A68H</text><text x="220" y="214" text-anchor="end">A68G</text>
+              <text x="223" y="256" text-anchor="end">A68M</text><text x="86" y="60">A68E</text>
+            </svg>
+          </div>
+        </div>
+        <div class="sat-bed"><span class="mini" id="sat-caption">NASA &nbsp;/&nbsp; VIIRS</span>
+          <button type="button" class="text-link" id="inspect"><svg class="icon"><use href="#expand"/></svg>사진 확대</button>
+        </div>
+      </div>
+      <div class="photo-steps" role="group" aria-label="위성사진 촬영일 선택">
+        <button type="button" data-shot="0">2020.12.14</button>
+        <button type="button" data-shot="1">2021.01.11</button>
+        <button type="button" data-shot="2">2021.02.12</button>
+      </div>
+    </div>
+
+    <div class="scene" id="collapse" aria-hidden="true">
+      <div class="paper"></div>
+      <figure class="area-plot">
+        <figcaption><span>빙산 본체의 면적</span><time id="area-date" class="mono"></time></figcaption>
+        <div class="big-area"><span id="area-value">4,452</span> <span>km²</span></div>
+        <div class="plot-box">
+          <svg class="grid-line" id="plot" role="img" aria-label="2020년 9월 3일 4,452제곱킬로미터에서 2021년 2월 26일 700제곱킬로미터까지 줄어든 면적. 1월 26일부터 2월 3일 사이 기울기가 가장 가파르다."></svg>
+          <div id="plot-hit" role="slider" aria-valuemin="1" aria-valuemax="11" aria-valuenow="1" aria-label="면적 관측일 선택" tabindex="0"></div>
+        </div>
+        <div class="plot-ledger"><span>점 위에 손가락이나 커서를 올려 보세요</span><button type="button" id="numbers" class="text-link"><svg class="icon"><use href="#book"/></svg>관측표</button></div>
+      </figure>
+    </div>
+
+    <div class="scene" id="below" aria-hidden="true">
+      <canvas id="water" role="img" aria-label="빙산 옆에서 조각이 떨어지고 아래에서 얼음이 녹아 물로 퍼져 나가는 과정을 나타낸 단면 그림"></canvas>
+      <div class="drawing-note depth-note">빙산 단면 모식도 <b>·</b> 크기와 비율은 설명용</div>
+    </div>
+    <div class="scene chart-map" id="lateDrift" aria-hidden="true">
+      <canvas id="fragment-map" role="img" aria-label="사우스조지아섬을 중심으로 남쪽을 맴돌던 A68A와 섬을 돌아 북쪽으로 간 A68E 등 14개 빙산의 누적 이동 경로"></canvas>
+      <div class="map-fade"></div>
+      <div class="trail-note"><span>●</span> 당일 위치 <b>·</b> <span>○</span> 마지막 기록</div>
+    </div>
+
+    <div id="writing">
+      <section class="chapter" id="ch1" aria-labelledby="t1">
+        <p class="eyebrow"><span>01</span> 분리 <i></i> 2017년 7월</p>
+        <h2 id="t1">남극에 난 틈</h2>
+        <p class="body">바다 위로 뻗은 거대한 얼음판, 라르센 C 빙붕이 갈라졌다. 떨어져 나온 빙산 A68은 곧 둘로 나뉘었다. 큰 쪽에 <em>A68A</em>라는 이름이 붙었다.</p>
+        <div class="stat"><strong>5,719</strong> <span>km²</span><small>A68A의 초기 면적 <b>±77 km²</b></small></div>
+        <button type="button" class="text-link evidence" data-photo="0"><svg class="icon"><use href="#expand"/></svg>분리 후 위성사진 보기</button>
+      </section>
+      <section class="chapter" id="ch2a" aria-labelledby="t2a">
+        <p class="eyebrow"><span>02</span> 표류 <i></i> 웨델해</p>
+        <h2 id="t2a">첫해엔 고작 <br>45킬로미터</h2>
+        <p class="body">밀물이 오고 썰물이 갈 때마다 빙산은 앞뒤로 흔들렸다. 바위에 부딪히기도 했다. NASA가 전한 첫 1년의 이동 거리는 약 45 km였다.</p>
+      </section>
+      <section class="chapter" id="ch2b" aria-labelledby="t2b">
+        <p class="eyebrow"><span>02</span> 표류 <i></i> 스코샤해</p>
+        <h2 id="t2b">북쪽으로 <br>열린 길</h2>
+        <p class="body">2020년 1월, 반도 끝을 돌아 웨델해를 빠져나왔다. 더 따뜻한 스코샤해로 들어서자 빙산 바닥이 녹는 속도도 빨라졌다.</p>
+        <div class="rates"><span>바닥이 녹은 두께 <b>연평균</b></span>
+          <div>웨델해<i></i><b>7.8 m</b></div><div>스코샤해<i></i><b>49.5 m</b></div>
+        </div>
+      </section>
+      <section class="chapter" id="ch3a" aria-labelledby="t3a">
+        <p class="eyebrow"><span>03</span> 조우 <i></i> 2020년 12월</p>
+        <h2 id="t3a">섬까지 62 km</h2>
+        <p class="body">12월 15일, 빙산과 사우스조지아섬 사이가 가장 가까워졌다. 빙산이 얕은 바다에 걸리면 섬의 펭귄과 물개가 먹이를 구하러 가는 길이 막힐 수 있었다.</p>
+        <p class="photo-note">사진은 하루 전인 12월 14일 촬영됐다.</p>
+      </section>
+      <section class="chapter" id="ch3b" aria-labelledby="t3b">
+        <p class="eyebrow"><span>03</span> 조우 <i></i> 2021년 1월</p>
+        <h2 id="t3b">섬을 비껴가다</h2>
+        <p class="body">빙산은 해저에 걸려 멈추지 않았다. 몸을 돌린 본체는 섬 남쪽으로 흘렀다. 구름 사이로 12월에 떨어져 나온 두 조각, <em>A68D</em>와 <em>A68E</em>가 보인다.</p>
+      </section>
+      <section class="chapter" id="ch3c" aria-labelledby="t3c">
+        <p class="eyebrow"><span>03</span> 조우 <i></i> 2021년 2월</p>
+        <h2 id="t3c">열한 개의 이름</h2>
+        <p class="body">한 덩어리였던 얼음에 이름이 하나씩 더 생겼다. 2월 12일, 미국 국립빙하센터가 이 일대에서 이름을 붙여 추적한 빙산은 <em>11개</em>였다.</p>
+        <p class="photo-note">사진에서는 구름 사이로 보이는 일부에만 이름을 달았다.</p>
+      </section>
+      <section class="chapter" id="ch4" aria-labelledby="t4">
+        <p class="eyebrow"><span>04</span> 붕괴 <i></i> 레이더 관측</p>
+        <h2 id="t4">여드레 사이 <br>63%가 줄었다</h2>
+        <p class="body">1월 26일에 2,392 km²였던 본체가 2월 3일에는 878 km²로 줄었다.</p>
+        <p class="body second">위에서 보아 사라진 얼음은 <br>모두 물이 됐을까?</p>
+      </section>
+      <section class="chapter" id="ch5" aria-labelledby="t5">
+        <p class="eyebrow"><span>05</span> 융해 <i></i> 수면 아래</p>
+        <h2 id="t5">얼음의 두 갈래</h2>
+        <p class="body">3년 반 동안 본체가 잃은 얼음은 약 <em>8,020억 톤</em>. 연구진은 그중 <span class="unit">68%가</span> 조각으로 떨어져 나갔고, <span class="unit">32%는</span> 바닥에서 녹았다고 추정했다.</p>
+        <figure class="loss">
+          <figcaption><span>본체의 질량 감소량 기준</span><span>2017.07 — 2021.01</span></figcaption>
+          <div class="loss-stripe"><i></i><i></i></div>
+          <div><span>분리 <b>68%</b></span><span>바닥 융해 <b>32%</b></span></div>
+        </figure>
+      </section>
+      <section class="chapter" id="ch6" aria-labelledby="t6">
+        <p class="eyebrow"><span>06</span> 추적 <i></i> 사우스조지아섬</p>
+        <h2 id="t6">열네 갈래의 길</h2>
+        <p class="body">본체와 조각 13개의 항로를 겹쳐 봤다. <em>A68A</em>가 섬 남쪽을 맴도는 사이, <em>A68E</em>는 섬 동쪽을 돌아 북쪽까지 흘러갔다.</p>
+        <div class="time-control">
+          <div class="time-label"><time class="mono" id="trail-day">2020.12.14</time><span id="trail-count"></span></div>
+          <input type="range" min="1251" max="1374" step="1" id="scrubber" value="1251" aria-label="항로를 볼 날짜 선택">
+          <div class="span-label"><span>2020.12.14</span><span>2021.04.16</span></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="scene finish" id="finish" aria-labelledby="lastTitle">
+      <div class="painting"><img src="assets/outro.webp" alt="사우스조지아섬의 해안을 바라보는 펭귄들을 그린 삽화"></div>
+      <div class="veil"></div>
+      <div class="end-copy">
+        <div class="kicker"><span class="rule"></span>2021.04.16 <span class="tick"></span>52.91° S &nbsp; 33.38° W</div>
+        <h2 id="lastTitle">마지막 좌표</h2>
+        <p class="body">영국 극지데이터센터가 남긴 A68A의 마지막 기록이다.</p>
+        <p class="body">빙산이 섬에서 300 km 이내에 머문 96일 동안,<br class="desktop"> 본체와 조각들이 내놓은 민물은 약 <em>1,520억 톤</em>으로<br class="desktop"> 추정된다. 얼음의 항해는 바닷속에서 이어진다.</p>
+        <div class="end-actions">
+          <button class="pill" type="button" data-sources><svg class="icon"><use href="#book"/></svg>출처와 해설</button>
+          <button class="text-link" type="button" data-go="0"><svg class="icon"><use href="#return"/></svg>처음으로</button>
+        </div>
+      </div>
+      <div class="end-attribution">사우스조지아섬 <span>·</span> 상상도</div>
+    </section>
+
+    <nav class="track-nav" aria-label="이야기 진행">
+      <button type="button" class="turn" id="back" aria-label="이전 장면"><svg class="icon"><use href="#next"/></svg></button>
+      <div class="track-steps">
+        <div class="track-progress"><i></i></div>
+        <button type="button" data-go="1" aria-label="1장 분리"></button>
+        <button type="button" data-go="2" aria-label="2장 표류"></button>
+        <button type="button" data-go="3" aria-label="3장 조우"></button>
+        <button type="button" data-go="4" aria-label="4장 붕괴"></button>
+        <button type="button" data-go="5" aria-label="5장 융해"></button>
+        <button type="button" data-go="6" aria-label="6장 추적"></button>
+      </div>
+      <button type="button" class="turn" id="forward" aria-label="다음 장면"><svg class="icon"><use href="#next"/></svg></button>
+    </nav>
+  </main>
+  <div class="scroll-track" aria-hidden="true"></div>
+  <audio id="ambience" src="assets/tide.m4a" preload="metadata" loop></audio>
+
+  <dialog id="panel" aria-labelledby="panel-title">
+    <form method="dialog" class="dialog-top">
+      <h2 id="panel-title">목차</h2><button type="submit" class="close" aria-label="닫기"><svg class="icon"><use href="#cross"/></svg></button>
+    </form>
+    <div class="dialog-body">
+      <div id="menu-list" class="dialog-view">
+        <div class="chapter-list">
+          <button type="button" data-go="0"><span>00</span>빙산의 마지막 항해<svg class="icon"><use href="#next"/></svg></button>
+          <button type="button" data-go="1"><span>01</span>남극에 난 틈<svg class="icon"><use href="#next"/></svg></button>
+          <button type="button" data-go="2"><span>02</span>두 바다를 건너다<svg class="icon"><use href="#next"/></svg></button>
+          <button type="button" data-go="3"><span>03</span>섬과의 조우<svg class="icon"><use href="#next"/></svg></button>
+          <button type="button" data-go="4"><span>04</span>여드레 사이의 붕괴<svg class="icon"><use href="#next"/></svg></button>
+          <button type="button" data-go="5"><span>05</span>얼음의 두 갈래<svg class="icon"><use href="#next"/></svg></button>
+          <button type="button" data-go="6"><span>06</span>열네 갈래의 길<svg class="icon"><use href="#next"/></svg></button>
+          <button type="button" data-go="7"><span>07</span>마지막 좌표<svg class="icon"><use href="#next"/></svg></button>
+        </div>
+        <button class="text-link source-link" type="button" data-sources><svg class="icon"><use href="#book"/></svg>출처와 해설</button>
+      </div>
+      <div id="sources" class="dialog-view prose" hidden>
+        <p>그림으로 시작해 관측 기록을 따라가는 빙산 A68A의 이야기입니다. 아래 링크에서 원자료와 연구진의 계산 방법을 확인할 수 있습니다.</p>
+        <h3>01 &nbsp; 빙산의 탄생</h3>
+        <p>2017년 7월 라르센 C 빙붕에서 분리된 A68은 곧 A68A와 A68B로 갈라졌습니다. 초기 면적 5,719 ± 77 km²는 큰 조각인 A68A만을 대상으로 한 연구진의 추정치입니다. 분리 장면은 9월 16일의 위성사진을 참고해 윤곽을 단순화한 모식도입니다.</p>
+        <a href="https://science.nasa.gov/earth/earth-observatory/a-68-adrift-91052/" target="_blank" rel="noopener">NASA Earth Observatory · A-68 Adrift</a>
+        <a href="https://doi.org/10.1016/j.rse.2021.112855" target="_blank" rel="noopener">Braakmann-Folgmann 외 (2022) · Remote Sensing of Environment 270, 112855</a>
+        <h3>02 &nbsp; 항로와 바다</h3>
+        <p>지도에서 2017년 7월 12일~8월 31일은 BYU 통계 자료 v7.1의 A68, 그 뒤 2020년 8월까지는 A68A를 사용했습니다. 2020년 9월부터는 영국 극지데이터센터의 일별 중심 좌표를 이었습니다. 두 자료에는 이미 보간된 위치가 포함됩니다. 2018년 7월 14~18일은 BYU 자료가 비어 있어 점선으로 건넙니다. 스크롤에 따른 시간 배속은 구간마다 다릅니다.</p>
+        <p>첫해 약 45 km는 NASA의 설명을 인용한 수치입니다. 궤적 전체의 길이와는 다릅니다. 연구진이 추정한 평균 바닥 융해 속도는 웨델해 연 7.8 ± 2.1 m, 스코샤해 연 49.5 ± 6.5 m입니다. 지도는 남극 중심 람베르트 방위등적도법으로 직접 그렸습니다. 해저와 빙붕은 ETOPO1의 고정 지형으로, 2017년 당시의 빙붕 경계를 재현하지 않습니다.</p>
+        <a href="https://www.scp.byu.edu/data/iceberg/database1.html" target="_blank" rel="noopener">Budge &amp; Long · BYU Antarctic Iceberg Tracking Database</a>
+        <a href="https://science.nasa.gov/earth/earth-observatory/a-68a-holding-it-together-146603/" target="_blank" rel="noopener">NASA Earth Observatory · A-68A Holding it Together</a>
+        <a href="https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.html" target="_blank" rel="noopener">Amante &amp; Eakins (2009) · NOAA NGDC, ETOPO1</a>
+        <a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/" target="_blank" rel="noopener">Natural Earth · 지구본의 육지와 빙붕, 사우스조지아섬 해안선</a>
+        <h3>03 &nbsp; 섬과 위성사진</h3>
+        <p>연구진이 기록한 섬과의 최단 거리는 2020년 12월 15일의 62 km입니다. 사진에 덧그린 윤곽과 이름은 위치를 알아보기 위한 표시입니다. 확대하면 표시를 걷고 볼 수 있습니다. 2021년 2월 12일의 11개는 미국 국립빙하센터가 그날 추적한 수이고, 6장의 14개는 영국 자료에서 여러 달에 걸쳐 센 누적 개수입니다.</p>
+        <p>사진 제공 NASA Earth Observatory. 2017년 9월은 Joshua Stevens, USGS Landsat 8 OLI 자료. 아래 세 장은 Lauren Dauphin, NASA EOSDIS LANCE, GIBS/Worldview의 VIIRS 및 MODIS 자료입니다.</p>
+        <a href="https://science.nasa.gov/earth/earth-observatory/iceberg-closes-in-on-south-georgia-147664/" target="_blank" rel="noopener">2020.12.14 · Iceberg Closes In on South Georgia</a>
+        <a href="https://science.nasa.gov/earth/earth-observatory/pieces-of-iceberg-a-68a-147785/" target="_blank" rel="noopener">2021.01.11 · Pieces of Iceberg A-68A</a>
+        <a href="https://science.nasa.gov/earth/earth-observatory/antarctic-icebergs-galore-147939/" target="_blank" rel="noopener">2021.02.12 · Antarctic Icebergs Galore</a>
+        <h3>04 &nbsp; 줄어드는 면적</h3>
+        <p>2020년 9월 3일~2021년 2월 26일의 센티넬 1A·1B 합성개구레이더 관측 11회를 사용했습니다. 점 사이의 직선은 관측 순서를 잇습니다. 1월 26일과 2월 3일 사이의 감소율은 (2,392.423 − 878.082) ÷ 2,392.423 × 100 = 약 63.3%입니다. 도표에 표시된 값은 반올림했습니다.</p>
+        <a href="https://doi.org/10.5285/d56d9e3f-80d2-4076-9e70-24f662c0e362" target="_blank" rel="noopener">Smith &amp; Bigg (2023) · NERC EDS UK Polar Data Centre, v1.0</a>
+        <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Contains public sector information licensed under the Open Government Licence v3.0.</a>
+        <a href="data/area.csv" download="A68A-area.csv">면적·장축·단축 자료 내려받기 (CSV)</a>
+        <h3>05 &nbsp; 얼음과 민물</h3>
+        <p>2017년 7월부터 2021년 1월 7일까지 본체의 질량 감소량은 802 ± 34 Gt, 이 중 분리는 68 ± 5%, 바닥 융해는 32 ± 3%로 추정됐습니다. 면적 감소율과 질량 감소율은 서로 다른 값입니다.</p>
+        <h3>06 &nbsp; 열네 갈래의 길</h3>
+        <p>2020년 12월 14일~2021년 4월 16일 영국 극지데이터센터에 기록된 A68A와 A68D~A68P의 일별 궤적입니다. 날짜 조절 막대 위 숫자는 그날까지 기록에 등장한 빙산 수입니다. 비어 있는 날짜는 선을 잇지 않았습니다. 빈 원은 자료에 남은 각 빙산의 마지막 위치입니다. 기록이 끝난 날을 완전히 녹은 날로 단정할 수는 없습니다.</p>
+        <a href="https://doi.org/10.5285/d56d9e3f-80d2-4076-9e70-24f662c0e362" target="_blank" rel="noopener">Smith &amp; Bigg · Positions and dimensions of the A68 icebergs</a>
+        <h3>07 &nbsp; 마지막 좌표</h3>
+        <p>연구진은 섬 해안에서 300 km 이내에 머문 2020년 11월 28일~2021년 3월 4일의 96일 동안 민물 152 ± 61 Gt이 흘러나왔다고 추정했습니다. 조각들도 같은 속도로 녹았다고 가정한 결과이며, 1 Gt은 10억 톤입니다. 마지막 좌표는 영국 극지데이터센터에 남은 2021년 4월 16일의 기록입니다. BYU 통계 자료에는 4월 21일까지 위치가 실려 있어 자료별로 종료일이 다릅니다.</p>
+        <a href="https://discovery.ucl.ac.uk/id/eprint/10142207/1/Ridout_1-s2.0-S0034425721005757-main.pdf" target="_blank" rel="noopener">Observing the disintegration of the A68A iceberg from space · 논문 전문</a>
+        <h3>그림과 소리</h3>
+        <p>첫 장과 마지막 장의 풍경은 생성형 AI로 제작한 상상도입니다. 단면과 분리 과정, 지도와 도표는 코드로 그렸습니다. 배경음은 파도와 바람을 연상시키도록 소리를 합성했습니다. 현장 녹음이나 당시 풍경의 실사가 아닙니다.</p>
+        <p>글꼴은 Noto Serif KR과 Noto Sans KR의 일부 글자를 사용했습니다. 두 글꼴은 SIL Open Font License 1.1로 배포됩니다.</p>
+        <button class="text-link" data-menu type="button">목차로 돌아가기 <svg class="icon"><use href="#next"/></svg></button>
+      </div>
+      <div id="table-view" class="dialog-view prose" hidden>
+        <p>센티넬 1A·1B로 관측한 A68A 본체만의 크기입니다. 단위는 면적 km², 길이 km입니다.</p>
+        <table><thead><tr><th scope="col">관측일</th><th scope="col">면적</th><th scope="col">장축</th><th scope="col">단축</th></tr></thead><tbody id="area-rows"></tbody></table>
+        <a href="data/area.csv" download="A68A-area.csv">관측 자료 내려받기 (CSV)</a>
+        <button type="button" class="text-link" data-sources>출처와 해설 <svg class="icon"><use href="#next"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="viewer" aria-labelledby="photo-title">
+    <form method="dialog" class="dialog-top"><h2 id="photo-title">위성사진</h2><button type="submit" class="close" aria-label="닫기"><svg class="icon"><use href="#cross"/></svg></button></form>
+    <div class="viewer-media"><img id="source-photo" alt="" role="button" tabindex="0" aria-pressed="false" aria-label="위성사진 확대·축소"></div>
+    <div class="viewer-base">
+      <div><strong id="photo-desc"></strong><small id="photo-credit"></small></div>
+      <div class="viewer-controls"><button type="button" id="prev-photo" aria-label="이전 위성사진"><svg class="icon"><use href="#next"/></svg></button>
+      <span id="photo-count" class="mono"></span><button type="button" id="next-photo" aria-label="다음 위성사진"><svg class="icon"><use href="#next"/></svg></button></div>
+    </div>
+  </dialog>
+
+  <noscript><p>스크롤로 항로를 보려면 자바스크립트를 켜 주세요. <a href="data/area.csv">면적 관측값</a>과 <a href="https://doi.org/10.1016/j.rse.2021.112855">연구 논문</a>은 바로 열 수 있습니다.</p></noscript>
+</body>
+</html>

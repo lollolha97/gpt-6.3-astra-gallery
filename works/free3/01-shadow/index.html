@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
+<meta name="theme-color" content="#10151d">
+<title>나비와 고래의 공통분모 · Double Exposure</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font-family:"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;--line:#ebd9ac71;--ink:#f9ecd1}
+html,body{margin:0;width:100%;height:100%;background:#10131a;color:var(--ink);overflow:hidden;user-select:none;-webkit-user-select:none}
+canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+button,a{border:0;display:inline-flex;align-items:center;justify-content:center;color:inherit;cursor:pointer;background:transparent;letter-spacing:.04em;font:inherit;text-decoration:none;transition:color .2s,background .2s,opacity .4s;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+button:hover,a:hover{color:#fff}
+button{padding:0}
+svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;position:fixed;left:0;right:0;padding:clamp(20px,3.1vw,66px) clamp(24px,4.1vw,90px);pointer-events:none;text-shadow:0 1px 6px #091320,0 1px 16px #0e121b;transition:opacity .45s}
+header{top:0;align-items:flex-start;padding-top:max(env(safe-area-inset-top),3.0vw,25px);background:linear-gradient(#060913a3,transparent)}
+footer{bottom:0;padding-bottom:max(env(safe-area-inset-bottom),2.8vw,25px);background:linear-gradient(transparent,#03060fd0)}
+button,a,.views,.tray{pointer-events:auto}
+h1{font-size:clamp(20px,1.7vw,38px);font-family:"AppleMyungjo","Batang",serif;font-weight:400;letter-spacing:.055em;margin:0 0 9px}
+small,.hint{font:11px/1.2 Georgia,serif;letter-spacing:.32em;color:#e8c994;display:block}
+.tray,.views{display:flex;align-items:center;gap:14px}
+.round{width:41px;height:41px;border-radius:50%;border:1px solid var(--line);background:#0b101a54;backdrop-filter:blur(10px)}
+.round:hover,#sound[aria-pressed=true]{background:#f7d69224;color:white}
+.views{gap:0}
+.views button{padding:10px 0 10px;gap:8px;font-size:14px;opacity:.65;white-space:nowrap}
+.views button[aria-pressed=true]{opacity:1}
+.views button:before{content:'';width:6px;height:6px;transform:rotate(45deg);border:1px solid #fff0cb;border-radius:1px}
+.views button[aria-pressed=true]:before{background:var(--ink);box-shadow:0 0 11px #f8b963}
+.views i{width:clamp(10px,2.3vw,50px);height:1px;display:block;background:var(--line);margin:0 14px}
+.capsule{height:42px;padding:0 20px;border:1px solid var(--line);border-radius:30px;font-size:14px;gap:9px;background:#1010194f}
+.capsule:hover,.capsule[aria-pressed=true]{background:#ebc79135;border-color:#f6dcac}
+.hint{letter-spacing:.09em;font-family:inherit;font-size:12px;color:var(--ink);opacity:.75;text-align:center;position:fixed;bottom:calc(max(env(safe-area-inset-bottom),2.8vw,25px) + 12px);left:36%;right:36%;line-height:1.65;transition:opacity 1s;pointer-events:none}
+.hide,.record header,.record footer,.record .hint,.clean header,.clean footer,.clean .hint{opacity:0;pointer-events:none}
+.clean *,.record *{pointer-events:none!important}
+.clean canvas{pointer-events:auto!important;cursor:none}
+#fail{position:fixed;inset:20%;text-align:center;place-content:center;background:#10131a}
+#fail a{color:#ffe2a2;text-decoration:underline}
+#pause[aria-pressed=false] .play,#pause[aria-pressed=true] .stop,#sound[aria-pressed=true] .off,#sound[aria-pressed=false] .on{display:none}
+@media(max-width:1150px){.hint{bottom:100px;left:5%;right:5%}.tray{gap:9px}.views i{margin:0 10px}}
+@media(max-width:720px){header,footer{padding-left:20px;padding-right:20px}.round{width:37px;height:37px}footer{flex-direction:column;gap:11px;align-items:center}.hint{bottom:calc(max(env(safe-area-inset-bottom),25px) + 112px)}small{font-size:9px;letter-spacing:.26em}h1{font-size:18px;line-height:1.3}.views button{font-size:13px}.views i{width:35px}}
+@media(max-width:408px){.capsule{height:37px;padding:0 12px;gap:6px;font-size:12px}.tray{gap:7px}} .portrait .hint{display:none}
+.portrait header,.portrait footer{background:transparent}
+@media(max-height:500px){header{padding:12px 20px}footer{padding:8px 20px;flex-direction:row}h1{font-size:16px;margin:0}small,.hint{display:none}.round{width:32px;height:32px}.capsule{height:33px;padding:0 13px;font-size:12px}}
+</style>
+</head>
+<body>
+<canvas aria-label="회전하는 금빛 구슬 조각과 두 개의 그림자. 화면을 좌우로 끌거나 아래 시점 버튼을 누르세요."></canvas>
+<header>
+ <div><h1>나비와 고래의 공통분모</h1><small>DOUBLE EXPOSURE</small></div>
+ <div class="tray">
+ <a class="round" href="../index.html" aria-label="작품 목록" title="작품 목록"><svg viewBox="0 0 24 24"><path d="M4 5h4v14H4zm6 0h4v14h-4zm6 0h4v14h-4z"/></svg></a>
+ <button class="round" id="full" aria-label="전체 화면" title="전체 화면 · F"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+ </div>
+</header>
+<footer>
+ <div class="views" role="group" aria-label="시점">
+  <button data-a="1">나비</button><i></i><button data-a=".5" aria-pressed="true">두 그림자</button><i></i><button data-a="0">고래</button>
+ </div>
+ <div class="tray">
+  <button id="track" class="capsule" aria-pressed="false" title="한 구슬과 두 그림자 연결하기 · L"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 8a8 8 0 0 1 3-3m8 0a8 8 0 0 1 3 3m0 8a8 8 0 0 1-3 3M8 19a8 8 0 0 1-3-3"/></svg>한 알 추적</button>
+  <button id="burst" class="capsule" title="구슬을 흩뜨렸다 모으기 · Enter"><svg viewBox="0 0 24 24"><path d="m3 12 7-2 2-7 2 7 7 2-7 2-2 7-2-7Z"/><circle cx="6" cy="6" r="1"/><circle cx="18" cy="18" r="1"/></svg>흩뜨리기</button>
+  <button class="round" id="pause" aria-pressed="false" aria-label="일시 정지" title="재생과 정지 · Space"><svg viewBox="0 0 24 24"><path class="play" d="m8 5 11 7-11 7Z"/><path class="stop" stroke-width="3" d="M8 6v12m8-12v12"/></svg></button>
+  <button class="round" id="sound" aria-pressed="false" aria-label="소리 켜기" title="소리 · M"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4Z"/><path class="off" d="m17 10 4 4m0-4-4 4"/><path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+ </div>
+</footer>
+<div class="hint">좌우로 끌어 구슬의 옆면을 보세요</div>
+<div id="fail" hidden></div>
+<audio preload="none" loop src="tide.mp3"></audio>
+<script src="score.js"></script>
+<script src="light.js"></script>
+<script src="motion.js"></script>
+</body></html>
