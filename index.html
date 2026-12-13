@@ -1,104 +1,239 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GPT-6.3 Astra 결과물</title>
+<meta name="description" content="GPT-6.3 Astra로 하루 동안 만든 영상·웹 체험·이미지 38점을 모은 갤러리.">
 <style>
-:root{--bg:#f6f5f2;--fg:#1b1b1b;--muted:#5d5d5d;--card:#fff;--line:#e2dfd8;--accent:#0b5cad;--chip:#eef3fa}
-@media (prefers-color-scheme:dark){:root{--bg:#121314;--fg:#ececec;--muted:#a3a3a3;--card:#1c1d1f;--line:#2c2e31;--accent:#7fb4ff;--chip:#1f2a3a}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-header,main{max-width:1200px;margin:0 auto;padding:0 16px}
-header{padding-top:40px;padding-bottom:8px}
-h1{font-size:clamp(1.6rem,4vw,2.3rem);margin:0 0 6px}
-header p{margin:0;color:var(--muted)}
-h2{font-size:1.2rem;margin:36px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
-.thumb{display:block;aspect-ratio:16/9;background:#000}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
-h3{font-size:1rem;margin:0;line-height:1.4}
-.sub{margin:0;color:var(--muted);font-size:.9rem}
-.links{margin:auto 0 0;padding-top:8px;display:flex;flex-wrap:wrap;gap:6px}
-.links a{color:var(--accent);background:var(--chip);text-decoration:none;font-size:.85rem;padding:4px 10px;border-radius:999px}
-.links a:hover,.links a:focus-visible{text-decoration:underline}
-footer{max-width:1200px;margin:40px auto;padding:0 16px;color:var(--muted);font-size:.85rem}
+:root{--bg:#fbf8f3;--ink:#1b1714;--mute:#6b625a;--card:#fff;--line:#e6ded3;--chip:#f1ebe2;--red:#d8402a;--teal:#1b7480;--shade:rgba(40,25,15,.28)}
+@media (prefers-color-scheme:dark){:root{--bg:#141110;--ink:#f2ece4;--mute:#a99f94;--card:#1e1a18;--line:#2e2825;--chip:#2a2421;--teal:#4fb3bd;--shade:rgba(0,0,0,.6)}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(4vw,16px)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+
+/* 첫 화면 */
+.hero{background:radial-gradient(120% 90% at 85% 0%,#3a1d14 0%,#1c1411 45%,#0f0c0b 100%);color:#f2ece4;padding:clamp(28px,5vw,64px) 0;border-bottom:1px solid #2e2825}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3.5vw,48px);align-items:center}
+.feat{position:relative;display:block;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 30px 60px -30px #000}
+.feat img{width:100%;height:100%;object-fit:cover}
+.feat .play{opacity:1;transform:none;width:84px;height:84px}
+.feat-cap{margin-top:12px;font-size:14px;color:#b5aba0}
+.feat-cap b{color:#f2ece4}
+.kicker{font-size:13px;letter-spacing:.14em;color:#ff6a50;font-weight:700;text-transform:uppercase}
+h1{font-size:clamp(34px,5.6vw,60px);line-height:1.08;font-weight:900;letter-spacing:-.02em;margin:10px 0 16px}
+.lede{color:#d8cfc4;max-width:44ch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px;padding-top:20px;border-top:1px solid #2e2825}
+.stats b{display:block;font-size:clamp(30px,4vw,44px);line-height:1;font-weight:900;color:#ff6a50;font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:#b5aba0}
+
+/* 거르기 */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:12px;padding-bottom:12px;scrollbar-width:none}
+.bar .wrap::-webkit-scrollbar{display:none}
+.bar button{flex:none;font-family:inherit;font-size:15px;font-weight:600;line-height:1;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+.bar button small{font-size:12px;color:var(--mute);margin-left:6px;font-weight:600}
+.bar button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.bar button[aria-pressed=true] small{color:#ffd9cf}
+
+/* 격자 */
+main{padding:clamp(22px,3vw,36px) 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(14px,2vw,22px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{position:relative;display:block;aspect-ratio:16/9;background:#000;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;left:10px;top:10px;font-size:12px;font-weight:700;line-height:1;padding:6px 9px;border-radius:999px;background:rgba(20,17,16,.78);color:#fff}
+.badge.web{background:rgba(27,116,128,.92)}
+.badge.image{background:rgba(216,64,42,.92)}
+.play{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:rgba(216,64,42,.92);box-shadow:0 8px 24px rgba(0,0,0,.4);opacity:0;transform:scale(.85)}
+.play::after{content:"";position:absolute;left:54%;top:50%;transform:translate(-50%,-50%);border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff}
+.feat .play{margin:-42px 0 0 -42px}
+.feat .play::after{border-width:15px 0 15px 25px}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.series{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--red)}
+h3{font-size:17px;line-height:1.4;font-weight:800}
+.sub{color:var(--mute);font-size:14.5px}
+.links{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.links a{font-size:13px;font-weight:600;text-decoration:none;padding:5px 11px;border-radius:999px;background:var(--chip);color:var(--ink)}
+.links a[target]::after{content:" ↗";color:var(--mute)}
+.links a:hover{background:var(--red);color:#fff}
+.links a:hover::after{color:#fff}
+.empty{color:var(--mute)}
+footer{color:var(--mute);font-size:13px;padding:10px 0 48px}
+
+@media (hover:hover){.card:hover .play{opacity:1;transform:none}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ .card{transition:transform .28s ease,box-shadow .28s ease,border-color .28s}
+ .card:hover{transform:translateY(-5px);box-shadow:0 18px 34px -16px var(--shade);border-color:transparent}
+ .thumb img,.feat img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+ .card:hover .thumb img,.feat:hover img{transform:scale(1.06)}
+ .play{transition:opacity .25s,transform .25s}
+}
+@media (hover:none){.thumb .play{opacity:.95;transform:scale(.72)}}
+
+/* 보기 창 */
+dialog{width:min(1200px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:14px;background:#0d0b0a;color:#f2ece4;overflow:hidden}
+dialog::backdrop{background:rgba(8,6,5,.88)}
+.lb{display:flex;flex-direction:column;max-height:calc(100dvh - 32px)}
+.lb-top{display:flex;align-items:flex-start;gap:12px;padding:14px 14px 12px 18px}
+.lb-top div{flex:1}
+.lb-series{font-size:12px;font-weight:700;color:#ff6a50;letter-spacing:.04em}
+.lb-title{font-size:clamp(17px,2.2vw,22px);font-weight:800;line-height:1.35}
+.lb-x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #3a322e;background:#1e1a18;color:#f2ece4;font-size:24px;line-height:1;cursor:pointer}
+.lb-stage{position:relative;background:#000;display:flex;justify-content:center;min-height:0}
+.lb-stage video,.lb-stage img{width:100%;max-height:calc(100dvh - 190px);object-fit:contain;background:#000}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(20,17,16,.75);color:#fff;font-size:22px;cursor:pointer}
+.lb-prev{left:10px}.lb-next{right:10px}
+.lb-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 18px 16px;font-size:13px;color:#b5aba0}
+.lb-foot .count{margin-right:auto}
+.lb-foot a{color:#f2ece4;text-decoration:none;font-weight:600;padding:6px 12px;border-radius:999px;background:#2a2421}
+.lb-foot a:hover{background:var(--red)}
+
+@media (max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.feat-cap{margin-bottom:4px}}
+@media (max-width:520px){dialog{width:calc(100vw - 16px);max-height:calc(100dvh - 16px)}.lb{max-height:calc(100dvh - 16px)}.lb-stage video,.lb-stage img{max-height:calc(100dvh - 210px)}}
 </style></head><body>
-<header><h1>GPT-6.3 Astra 결과물</h1><p>작품 38점. 영상은 웹에 올리려고 720p로 다시 인코딩한 사본입니다.</p></header>
-<main><section><h2>조선 테크 (2026-12-12)</h2><ul><li class="card"><a class="thumb" href="works/geobukseon/geobukseon.mp4"><img src="thumbs/geobukseon.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>거북선 「DROP 1592」 2판</h3><p class="links"><a href="works/geobukseon/geobukseon.mp4">영상</a></p></div></li>
-<li class="card"><a class="thumb" href="works/geobukseon-sacheon/sacheon.mp4"><img src="thumbs/geobukseon-sacheon.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>거북선 전투</h3><p class="sub">사천해전 1592</p><p class="links"><a href="works/geobukseon-sacheon/sacheon.mp4">영상</a></p></div></li>
-<li class="card"><a class="thumb" href="works/geobukseon-sim/index.html"><img src="thumbs/geobukseon-sim.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>거북선 남해 항해 시뮬레이터</h3><p class="links"><a href="works/geobukseon-sim/index.html">웹 체험</a><a href="works/geobukseon-sim/geobukseon.mp4">영상</a></p></div></li>
-<li class="card"><a class="thumb" href="works/singijeon/singijeon.mp4"><img src="thumbs/singijeon.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>신기전 「T-MINUS 1451」</h3><p class="links"><a href="works/singijeon/singijeon.mp4">영상</a></p></div></li>
-<li class="card"><a class="thumb" href="works/hwangnyongsa/hwangnyongsa.mp4"><img src="thumbs/hwangnyongsa.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>황룡사 9층 목탑 「645 · 80m」</h3><p class="links"><a href="works/hwangnyongsa/hwangnyongsa.mp4">영상</a></p></div></li>
-<li class="card"><a class="thumb" href="works/honcheonsigye/honcheonsigye.mp4"><img src="thumbs/honcheonsigye.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>혼천시계 「Calibre 1669」</h3><p class="links"><a href="works/honcheonsigye/honcheonsigye.mp4">영상</a></p></div></li>
-<li class="card"><a class="thumb" href="works/geunjeongjeon/geunjeongjeon.mp4"><img src="thumbs/geunjeongjeon.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>근정전 브릭 해부</h3><p class="links"><a href="works/geunjeongjeon/geunjeongjeon.mp4">영상</a><a href="works/geunjeongjeon/index.html">웹 버전</a></p></div></li>
-<li class="card"><a class="thumb" href="works/hanyang-1840/hanyang.mp4"><img src="thumbs/hanyang-1840.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>걸어 다니는 한양 1840</h3><p class="links"><a href="works/hanyang-1840/hanyang.mp4">영상</a><a href="works/hanyang-1840/index.html">웹 버전</a></p></div></li>
-<li class="card"><a class="thumb" href="works/hunmin-typo/hunmin.mp4"><img src="thumbs/hunmin-typo.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>훈민정음 제자 원리 타이포 머신</h3><p class="links"><a href="works/hunmin-typo/hunmin.mp4">영상</a><a href="works/hunmin-typo/index.html">웹 버전</a></p></div></li>
-<li class="card"><a class="thumb" href="works/ssireum-svg/ssireum.mp4"><img src="thumbs/ssireum-svg.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>김홍도 「씨름」 SVG 원샷</h3><p class="links"><a href="works/ssireum-svg/ssireum.mp4">영상</a><a href="works/ssireum-svg/index.html">웹 버전</a></p></div></li></ul></section>
-<section><h2>웹·체험물</h2><ul><li class="card"><a class="thumb" href="works/ir-deck/IR.html"><img src="thumbs/ir-deck.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>가상 제품 「판잇결」과 IR 덱 12장</h3><p class="links"><a href="works/ir-deck/IR.html">웹 체험</a><a href="works/ir-deck/demo.mp4">영상</a></p></div></li>
-<li class="card"><a class="thumb" href="works/ppt-html/index.html"><img src="thumbs/ppt-html.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>유튜브 PPT 분석 → HTML 발표 13편</h3><p class="links"><a href="works/ppt-html/index.html">웹 체험</a></p></div></li>
-<li class="card"><a class="thumb" href="works/transcribe/comparison.mp4"><img src="thumbs/transcribe.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>바흐 녹음 듣고 악보로 받아 적기</h3><p class="links"><a href="works/transcribe/comparison.mp4">영상</a><a href="works/transcribe/index.html">웹 버전</a></p></div></li>
-<li class="card"><a class="thumb" href="works/game/index.html"><img src="thumbs/game.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>구름우체국</h3><p class="sub">원샷 웹 게임</p><p class="links"><a href="works/game/index.html">웹 체험</a><a href="works/game/demo.mp4">영상</a></p></div></li>
-<li class="card"><a class="thumb" href="works/free3/index.html"><img src="thumbs/free3.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>한 번 더 보면</h3><p class="sub">6.3이 고른 3작품</p><p class="links"><a href="works/free3/index.html">웹 체험</a><a href="works/free3/media/three.mp4">영상</a></p></div></li>
-<li class="card"><a class="thumb" href="works/char3d/NUBI.html"><img src="thumbs/char3d.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>그림 한 장으로 3D 캐릭터 「누비」</h3><p class="links"><a href="works/char3d/NUBI.html">웹 체험</a><a href="works/char3d/NUBI-turn.mp4">영상</a></p></div></li>
-<li class="card"><a class="thumb" href="works/live2d/index.html"><img src="thumbs/live2d.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>살아 움직이는 2D 캐릭터 「나래」</h3><p class="links"><a href="works/live2d/index.html">웹 체험</a><a href="works/live2d/demo.mp4">영상</a></p></div></li>
-<li class="card"><a class="thumb" href="works/physics-city/index.html"><img src="thumbs/physics-city.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>PORTFALL</h3><p class="sub">물리 도시 파괴 시뮬레이터</p><p class="links"><a href="works/physics-city/index.html">웹 체험</a><a href="works/physics-city/play.mp4">영상</a></p></div></li>
-<li class="card"><a class="thumb" href="works/chess-engine/Myosu.html"><img src="thumbs/chess-engine.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>묘수</h3><p class="sub">처음부터 만든 체스 엔진</p><p class="links"><a href="works/chess-engine/Myosu.html">웹 체험</a><a href="works/chess-engine/myosu.mp4">영상</a></p></div></li>
-<li class="card"><a class="thumb" href="works/web-os/index.html"><img src="thumbs/web-os.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>물빛섬</h3><p class="sub">탭 하나 안의 작은 운영체제</p><p class="links"><a href="works/web-os/index.html">웹 체험</a><a href="works/web-os/demo.mp4">영상</a></p></div></li>
-<li class="card"><a class="thumb" href="works/tiny-lm/index.html"><img src="thumbs/tiny-lm.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>한 글자씩</h3><p class="sub">처음부터 학습한 한국어 언어 모델</p><p class="links"><a href="works/tiny-lm/index.html">웹 체험</a><a href="works/tiny-lm/tiny-lm.mp4">영상</a></p></div></li>
-<li class="card"><a class="thumb" href="works/tiny-gpt/index.html"><img src="thumbs/tiny-gpt.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>한 글자씩 Ⅱ</h3><p class="sub">트랜스포머 vs LSTM</p><p class="links"><a href="works/tiny-gpt/index.html">웹 체험</a><a href="works/tiny-gpt/tiny-gpt.mp4">영상</a></p></div></li>
-<li class="card"><a class="thumb" href="works/scrolly/index.html"><img src="thumbs/scrolly.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>극지록 《빙산의 마지막 항해》</h3><p class="sub">스크롤 다큐</p><p class="links"><a href="works/scrolly/index.html">웹 체험</a><a href="works/scrolly/demo.mp4">영상</a></p></div></li>
-<li class="card"><a class="thumb" href="works/free1/index.html"><img src="thumbs/free1.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>〈한 올, 두 시선〉</h3><p class="sub">양면 실그림</p><p class="links"><a href="works/free1/index.html">웹 체험</a><a href="works/free1/demo.mp4">영상</a></p></div></li>
-<li class="card"><a class="thumb" href="works/free2/index.html"><img src="thumbs/free2.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>필륜(筆輪)</h3><p class="sub">손글씨를 회전판에 저장하는 기계</p><p class="links"><a href="works/free2/index.html">웹 체험</a><a href="works/free2/demo.mp4">영상</a></p></div></li>
-<li class="card"><a class="thumb" href="works/gugak-visual/gugak.mp4"><img src="thumbs/gugak-visual.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>달무리</h3><p class="sub">6.3이 작곡한 국악</p><p class="links"><a href="works/gugak-visual/gugak.mp4">영상</a><a href="works/gugak-visual/index.html">웹 버전</a></p></div></li>
-<li class="card"><a class="thumb" href="works/req-dotgame/dotgame.mp4"><img src="thumbs/req-dotgame.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>달고래 우체국 (특갤 요청: 도트겜)</h3><p class="links"><a href="works/req-dotgame/dotgame.mp4">영상</a><a href="works/req-dotgame/index.html">웹 버전</a></p></div></li>
-<li class="card"><a class="thumb" href="works/req-sound/sound.mp4"><img src="thumbs/req-sound.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>웅얼단 (특갤 요청: 소리)</h3><p class="links"><a href="works/req-sound/sound.mp4">영상</a><a href="works/req-sound/index.html">웹 버전</a></p></div></li></ul></section>
-<section><h2>광고·영상·이미지</h2><ul><li class="card"><a class="thumb" href="works/self-ad/Astra.mp4"><img src="thumbs/self-ad.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>Astra 자기 광고 〈고래도 초대해 줘!〉</h3><p class="links"><a href="works/self-ad/Astra.mp4">영상</a></p></div></li>
-<li class="card"><a class="thumb" href="works/original-ad/TODOMBAM.mp4"><img src="thumbs/original-ad.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>가상 제품 스토리 광고 〈토돔밤〉</h3><p class="links"><a href="works/original-ad/TODOMBAM.mp4">영상</a></p></div></li>
-<li class="card"><a class="thumb" href="works/anime-mv/Paper-Whale.mp4"><img src="thumbs/anime-mv.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>〈종이고래〉</h3><p class="sub">노래까지 만든 애니 MV</p><p class="links"><a href="works/anime-mv/Paper-Whale.mp4">영상</a></p></div></li>
-<li class="card"><a class="thumb" href="works/classics/classics.mp4"><img src="thumbs/classics.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>X 단골 시험 3종</h3><p class="links"><a href="works/classics/classics.mp4">영상</a></p></div></li>
-<li class="card"><a class="thumb" href="works/polestar3-blender/Polestar-3.jpg"><img src="thumbs/polestar3-blender.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>극실사화 폴스타3</h3><p class="sub">Blender판</p><p class="links"><a href="works/polestar3-blender/Polestar-3.jpg">이미지 1</a><a href="works/polestar3-blender/Polestar-3-Rear.jpg">이미지 2</a><a href="works/polestar3-blender/Polestar-3-Daylight.jpg">이미지 3</a><a href="works/polestar3-blender/Polestar-3-Motion.jpg">이미지 4</a><a href="works/polestar3-blender/Polestar-3-Detail.jpg">이미지 5</a></p></div></li>
-<li class="card"><a class="thumb" href="works/polestar3/polestar-3.png"><img src="thumbs/polestar3.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>극실사화 폴스타3</h3><p class="sub">이미지 생성판</p><p class="links"><a href="works/polestar3/polestar-3.png">이미지</a></p></div></li></ul></section>
-<section><h2>특갤 요청 「POV 라면 광고」 4판</h2><ul><li class="card"><a class="thumb" href="works/req-ramen/ramen.mp4"><img src="thumbs/req-ramen.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>① 《후루룩!》 · 10분, 내 지시문</h3><p class="links"><a href="works/req-ramen/ramen.mp4">영상</a><a href="works/req-ramen/index.html">웹 버전</a></p></div></li>
-<li class="card"><a class="thumb" href="works/req-ramen-raw/Ramen-POV.mp4"><img src="thumbs/req-ramen-raw.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>② 「후루룩 매운라면」 · 10분, 댓글 원문만</h3><p class="links"><a href="works/req-ramen-raw/Ramen-POV.mp4">영상</a></p></div></li>
-<li class="card"><a class="thumb" href="works/req-ramen-1h/hwareuk-POV.mp4"><img src="thumbs/req-ramen-1h.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>③ 「화르륵」 · 1시간</h3><p class="links"><a href="works/req-ramen-1h/hwareuk-POV.mp4">영상</a></p></div></li>
-<li class="card"><a class="thumb" href="works/req-ramen-unlimited/hanbam.mp4"><img src="thumbs/req-ramen-unlimited.jpg" alt="" loading="lazy" decoding="async"></a>
-<div class="body"><h3>④ 「한밤라면」 · 제한 없음</h3><p class="links"><a href="works/req-ramen-unlimited/hanbam.mp4">영상</a><a href="works/req-ramen-unlimited/index.html">웹 버전</a></p></div></li></ul></section></main>
-<footer>근정전 웹 버전은 three.js를 인터넷에서 받아 옵니다.</footer>
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <a class="feat" id="feat" href="works/geobukseon/geobukseon.mp4"><img src="thumbs/geobukseon.jpg" alt="거북선 「DROP 1592」 2판 영상 첫 장면" decoding="async"><span class="play"></span></a>
+   <p class="feat-cap"><b>거북선 「DROP 1592」 2판</b> · 눌러서 재생</p>
+  </div>
+  <div>
+   <p class="kicker">GPT-6.3 Astra · 2026-12-12</p>
+   <h1>GPT-6.3 Astra 결과물</h1>
+   <p class="lede">하루 동안 만든 작품 38점. 썸네일을 누르면 영상은 이 페이지 안에서 크게 재생되고, 웹 체험물은 새 탭에서 열립니다.</p>
+   <div class="stats"><div><b id="n-all">38</b><span>작품</span></div><div><b id="n-vid">–</b><span>영상</span></div><div><b id="n-web">–</b><span>웹 체험</span></div></div>
+  </div>
+ </div>
+</section>
+<nav class="bar" aria-label="시리즈별 거르기"><div class="wrap" id="tabs"></div></nav>
+<main><div class="wrap"><div class="grid" id="grid"></div></div></main>
+<footer><div class="wrap">영상은 웹에 올리려고 720p로 다시 인코딩한 사본입니다. 근정전 웹 버전은 three.js를 인터넷에서 받아 옵니다.</div></footer>
+
+<dialog id="lb" aria-labelledby="lb-title">
+ <div class="lb">
+  <div class="lb-top"><div><p class="lb-series" id="lb-series"></p><h2 class="lb-title" id="lb-title"></h2></div><button class="lb-x" id="lb-x" aria-label="닫기">×</button></div>
+  <div class="lb-stage">
+   <video id="lb-v" controls playsinline preload="none"></video>
+   <img id="lb-i" alt="" hidden>
+   <button class="lb-nav lb-prev" id="lb-prev" aria-label="이전 이미지" hidden>‹</button>
+   <button class="lb-nav lb-next" id="lb-next" aria-label="다음 이미지" hidden>›</button>
+  </div>
+  <div class="lb-foot" id="lb-foot"></div>
+ </div>
+</dialog>
+
+<script>
+{
+const W=[
+{"id":"geobukseon","g":"joseon","t":"거북선 「DROP 1592」 2판","s":"","h":"works/geobukseon/geobukseon.mp4","l":[["영상","works/geobukseon/geobukseon.mp4"]]},
+{"id":"geobukseon-sacheon","g":"joseon","t":"거북선 전투","s":"사천해전 1592","h":"works/geobukseon-sacheon/sacheon.mp4","l":[["영상","works/geobukseon-sacheon/sacheon.mp4"]]},
+{"id":"geobukseon-sim","g":"joseon","t":"거북선 남해 항해 시뮬레이터","s":"","h":"works/geobukseon-sim/index.html","l":[["웹 체험","works/geobukseon-sim/index.html"],["영상","works/geobukseon-sim/geobukseon.mp4"]]},
+{"id":"singijeon","g":"joseon","t":"신기전 「T-MINUS 1451」","s":"","h":"works/singijeon/singijeon.mp4","l":[["영상","works/singijeon/singijeon.mp4"]]},
+{"id":"hwangnyongsa","g":"joseon","t":"황룡사 9층 목탑 「645 · 80m」","s":"","h":"works/hwangnyongsa/hwangnyongsa.mp4","l":[["영상","works/hwangnyongsa/hwangnyongsa.mp4"]]},
+{"id":"honcheonsigye","g":"joseon","t":"혼천시계 「Calibre 1669」","s":"","h":"works/honcheonsigye/honcheonsigye.mp4","l":[["영상","works/honcheonsigye/honcheonsigye.mp4"]]},
+{"id":"geunjeongjeon","g":"joseon","t":"근정전 브릭 해부","s":"","h":"works/geunjeongjeon/geunjeongjeon.mp4","l":[["영상","works/geunjeongjeon/geunjeongjeon.mp4"],["웹 버전","works/geunjeongjeon/index.html"]]},
+{"id":"hanyang-1840","g":"joseon","t":"걸어 다니는 한양 1840","s":"","h":"works/hanyang-1840/hanyang.mp4","l":[["영상","works/hanyang-1840/hanyang.mp4"],["웹 버전","works/hanyang-1840/index.html"]]},
+{"id":"hunmin-typo","g":"joseon","t":"훈민정음 제자 원리 타이포 머신","s":"","h":"works/hunmin-typo/hunmin.mp4","l":[["영상","works/hunmin-typo/hunmin.mp4"],["웹 버전","works/hunmin-typo/index.html"]]},
+{"id":"ssireum-svg","g":"joseon","t":"김홍도 「씨름」 SVG 원샷","s":"","h":"works/ssireum-svg/ssireum.mp4","l":[["영상","works/ssireum-svg/ssireum.mp4"],["웹 버전","works/ssireum-svg/index.html"]]},
+{"id":"ir-deck","g":"web","t":"가상 제품 「판잇결」과 IR 덱 12장","s":"","h":"works/ir-deck/IR.html","l":[["웹 체험","works/ir-deck/IR.html"],["영상","works/ir-deck/demo.mp4"]]},
+{"id":"ppt-html","g":"web","t":"유튜브 PPT 분석 → HTML 발표 13편","s":"","h":"works/ppt-html/index.html","l":[["웹 체험","works/ppt-html/index.html"]]},
+{"id":"transcribe","g":"web","t":"바흐 녹음 듣고 악보로 받아 적기","s":"","h":"works/transcribe/comparison.mp4","l":[["영상","works/transcribe/comparison.mp4"],["웹 버전","works/transcribe/index.html"]]},
+{"id":"game","g":"web","t":"구름우체국","s":"원샷 웹 게임","h":"works/game/index.html","l":[["웹 체험","works/game/index.html"],["영상","works/game/demo.mp4"]]},
+{"id":"free3","g":"web","t":"한 번 더 보면","s":"6.3이 고른 3작품","h":"works/free3/index.html","l":[["웹 체험","works/free3/index.html"],["영상","works/free3/media/three.mp4"]]},
+{"id":"char3d","g":"web","t":"그림 한 장으로 3D 캐릭터 「누비」","s":"","h":"works/char3d/NUBI.html","l":[["웹 체험","works/char3d/NUBI.html"],["영상","works/char3d/NUBI-turn.mp4"]]},
+{"id":"live2d","g":"web","t":"살아 움직이는 2D 캐릭터 「나래」","s":"","h":"works/live2d/index.html","l":[["웹 체험","works/live2d/index.html"],["영상","works/live2d/demo.mp4"]]},
+{"id":"physics-city","g":"web","t":"PORTFALL","s":"물리 도시 파괴 시뮬레이터","h":"works/physics-city/index.html","l":[["웹 체험","works/physics-city/index.html"],["영상","works/physics-city/play.mp4"]]},
+{"id":"chess-engine","g":"web","t":"묘수","s":"처음부터 만든 체스 엔진","h":"works/chess-engine/Myosu.html","l":[["웹 체험","works/chess-engine/Myosu.html"],["영상","works/chess-engine/myosu.mp4"]]},
+{"id":"web-os","g":"web","t":"물빛섬","s":"탭 하나 안의 작은 운영체제","h":"works/web-os/index.html","l":[["웹 체험","works/web-os/index.html"],["영상","works/web-os/demo.mp4"]]},
+{"id":"tiny-lm","g":"web","t":"한 글자씩","s":"처음부터 학습한 한국어 언어 모델","h":"works/tiny-lm/index.html","l":[["웹 체험","works/tiny-lm/index.html"],["영상","works/tiny-lm/tiny-lm.mp4"]]},
+{"id":"tiny-gpt","g":"web","t":"한 글자씩 Ⅱ","s":"트랜스포머 vs LSTM","h":"works/tiny-gpt/index.html","l":[["웹 체험","works/tiny-gpt/index.html"],["영상","works/tiny-gpt/tiny-gpt.mp4"]]},
+{"id":"scrolly","g":"web","t":"극지록 《빙산의 마지막 항해》","s":"스크롤 다큐","h":"works/scrolly/index.html","l":[["웹 체험","works/scrolly/index.html"],["영상","works/scrolly/demo.mp4"]]},
+{"id":"free1","g":"web","t":"〈한 올, 두 시선〉","s":"양면 실그림","h":"works/free1/index.html","l":[["웹 체험","works/free1/index.html"],["영상","works/free1/demo.mp4"]]},
+{"id":"free2","g":"web","t":"필륜(筆輪)","s":"손글씨를 회전판에 저장하는 기계","h":"works/free2/index.html","l":[["웹 체험","works/free2/index.html"],["영상","works/free2/demo.mp4"]]},
+{"id":"gugak-visual","g":"web","t":"달무리","s":"6.3이 작곡한 국악","h":"works/gugak-visual/gugak.mp4","l":[["영상","works/gugak-visual/gugak.mp4"],["웹 버전","works/gugak-visual/index.html"]]},
+{"id":"req-dotgame","g":"web","t":"달고래 우체국 (특갤 요청: 도트겜)","s":"","h":"works/req-dotgame/dotgame.mp4","l":[["영상","works/req-dotgame/dotgame.mp4"],["웹 버전","works/req-dotgame/index.html"]]},
+{"id":"req-sound","g":"web","t":"웅얼단 (특갤 요청: 소리)","s":"","h":"works/req-sound/sound.mp4","l":[["영상","works/req-sound/sound.mp4"],["웹 버전","works/req-sound/index.html"]]},
+{"id":"self-ad","g":"ad","t":"Astra 자기 광고 〈고래도 초대해 줘!〉","s":"","h":"works/self-ad/Astra.mp4","l":[["영상","works/self-ad/Astra.mp4"]]},
+{"id":"original-ad","g":"ad","t":"가상 제품 스토리 광고 〈토돔밤〉","s":"","h":"works/original-ad/TODOMBAM.mp4","l":[["영상","works/original-ad/TODOMBAM.mp4"]]},
+{"id":"anime-mv","g":"ad","t":"〈종이고래〉","s":"노래까지 만든 애니 MV","h":"works/anime-mv/Paper-Whale.mp4","l":[["영상","works/anime-mv/Paper-Whale.mp4"]]},
+{"id":"classics","g":"ad","t":"X 단골 시험 3종","s":"","h":"works/classics/classics.mp4","l":[["영상","works/classics/classics.mp4"]]},
+{"id":"polestar3-blender","g":"ad","t":"극실사화 폴스타3","s":"Blender판","h":"works/polestar3-blender/Polestar-3.jpg","l":[["이미지 1","works/polestar3-blender/Polestar-3.jpg"],["이미지 2","works/polestar3-blender/Polestar-3-Rear.jpg"],["이미지 3","works/polestar3-blender/Polestar-3-Daylight.jpg"],["이미지 4","works/polestar3-blender/Polestar-3-Motion.jpg"],["이미지 5","works/polestar3-blender/Polestar-3-Detail.jpg"]]},
+{"id":"polestar3","g":"ad","t":"극실사화 폴스타3","s":"이미지 생성판","h":"works/polestar3/polestar-3.png","l":[["이미지","works/polestar3/polestar-3.png"]]},
+{"id":"req-ramen","g":"ramen","t":"① 《후루룩!》 · 10분, 내 지시문","s":"","h":"works/req-ramen/ramen.mp4","l":[["영상","works/req-ramen/ramen.mp4"],["웹 버전","works/req-ramen/index.html"]]},
+{"id":"req-ramen-raw","g":"ramen","t":"② 「후루룩 매운라면」 · 10분, 댓글 원문만","s":"","h":"works/req-ramen-raw/Ramen-POV.mp4","l":[["영상","works/req-ramen-raw/Ramen-POV.mp4"]]},
+{"id":"req-ramen-1h","g":"ramen","t":"③ 「화르륵」 · 1시간","s":"","h":"works/req-ramen-1h/hwareuk-POV.mp4","l":[["영상","works/req-ramen-1h/hwareuk-POV.mp4"]]},
+{"id":"req-ramen-unlimited","g":"ramen","t":"④ 「한밤라면」 · 제한 없음","s":"","h":"works/req-ramen-unlimited/hanbam.mp4","l":[["영상","works/req-ramen-unlimited/hanbam.mp4"],["웹 버전","works/req-ramen-unlimited/index.html"]]}
+];
+const SERIES={joseon:'조선 테크',web:'웹·체험물',ad:'광고·영상·이미지',ramen:'POV 라면 광고 4판'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kind=h=>/\.mp4$/i.test(h)?'video':/\.(jpe?g|png)$/i.test(h)?'image':'web';
+const BADGE={video:'▶ 영상',web:'↗ 웹 체험',image:'이미지'};
+const grid=document.getElementById('grid');
+grid.innerHTML=W.map((x,i)=>{
+ const k=kind(x.h);
+ const ext=k==='web'?' target="_blank" rel="noopener"':'';
+ const links=x.l.map(([a,h])=>`<a href="${esc(h)}"${kind(h)==='web'?' target="_blank" rel="noopener"':''} data-i="${i}">${esc(a)}</a>`).join('');
+ return `<article class="card" data-g="${x.g}"><a class="thumb" href="${esc(x.h)}"${ext} data-i="${i}" aria-label="${esc(x.t)} ${BADGE[k].replace(/^\W+/,'')}"><img src="thumbs/${x.id}.jpg" alt="" loading="lazy" decoding="async" width="960" height="540"><span class="badge ${k}">${BADGE[k]}</span>${k==='web'?'':'<span class="play"></span>'}</a><div class="body"><span class="series">${SERIES[x.g]}</span><h3>${esc(x.t)}</h3>${x.s?`<p class="sub">${esc(x.s)}</p>`:''}<p class="links">${links}</p></div></article>`;
+}).join('');
+document.getElementById('n-all').textContent=W.length;
+document.getElementById('n-vid').textContent=W.filter(x=>x.l.some(([,h])=>kind(h)==='video')).length;
+document.getElementById('n-web').textContent=W.filter(x=>x.l.some(([,h])=>kind(h)==='web')).length;
+
+const tabs=document.getElementById('tabs');
+const F=[['all','전체'],...Object.entries(SERIES)];
+tabs.innerHTML=F.map(([f,n],j)=>`<button type="button" data-f="${f}" aria-pressed="${j===0}">${n}<small>${f==='all'?W.length:W.filter(x=>x.g===f).length}</small></button>`).join('');
+tabs.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ for(const o of tabs.children)o.setAttribute('aria-pressed',o===b);
+ const f=b.dataset.f;
+ for(const c of grid.children)c.hidden=!(f==='all'||c.dataset.g===f);
+});
+
+const lb=document.getElementById('lb'),v=document.getElementById('lb-v'),im=document.getElementById('lb-i');
+const prev=document.getElementById('lb-prev'),next=document.getElementById('lb-next'),foot=document.getElementById('lb-foot');
+let imgs=[],at=0,cur=null;
+function showImg(){
+ im.src=imgs[at];im.alt=cur.t+' 이미지 '+(at+1);
+ prev.hidden=next.hidden=imgs.length<2;
+ foot.querySelector('.count').textContent=imgs.length>1?`이미지 ${at+1} / ${imgs.length}`:'이미지';
+ foot.querySelector('.orig').href=imgs[at];
+}
+function open(x,h){
+ cur=x;const k=kind(h);
+ document.getElementById('lb-series').textContent=SERIES[x.g];
+ document.getElementById('lb-title').textContent=x.t+(x.s?' — '+x.s:'');
+ const others=x.l.filter(([,u])=>kind(u)==='web').map(([a,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)} ↗</a>`).join('');
+ foot.innerHTML=`<span class="count">${k==='video'?'영상':''}</span>${others}<a class="orig" href="${esc(h)}" target="_blank" rel="noopener">파일 따로 열기 ↗</a>`;
+ if(k==='video'){
+  im.hidden=true;prev.hidden=next.hidden=true;v.hidden=false;
+  v.poster='thumbs/'+x.id+'.jpg';v.src=h;
+  lb.showModal();
+  const p=v.play();if(p)p.catch(()=>{});
+ }else{
+  v.hidden=true;im.hidden=false;
+  imgs=x.l.filter(([,u])=>kind(u)==='image').map(([,u])=>u);
+  at=Math.max(0,imgs.indexOf(h));if(!imgs.length)imgs=[h];
+  showImg();lb.showModal();
+ }
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[data-i],#feat');if(!a)return;
+ const h=a.getAttribute('href');if(kind(h)==='web')return;
+ if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+ e.preventDefault();
+ const x=a.id==='feat'?W.find(w=>w.id==='geobukseon'):W[+a.dataset.i];
+ open(x,h);
+});
+document.getElementById('lb-x').onclick=()=>lb.close();
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close();});
+lb.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.removeAttribute('poster');v.load();im.removeAttribute('src');cur=null;});
+prev.onclick=()=>{at=(at-1+imgs.length)%imgs.length;showImg();};
+next.onclick=()=>{at=(at+1)%imgs.length;showImg();};
+lb.addEventListener('keydown',e=>{if(!im.hidden&&imgs.length>1){if(e.key==='ArrowLeft')prev.onclick();if(e.key==='ArrowRight')next.onclick();}});
+}
+</script>
 </body></html>
